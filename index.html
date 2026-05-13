@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Verbs Challenge</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #ffd6e8, #d6e6ff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:950px;
+    background:#fffafc;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#6b5b95;
+    margin-bottom:10px;
+    font-size:40px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#5c5470;
+    margin-bottom:25px;
+}
+
+.author{
+    text-align:center;
+    margin-bottom:30px;
+    font-weight:bold;
+    color:#7a6f9b;
+}
+
+.instructions{
+    background:#f8f4ff;
+    border:2px solid #ece3ff;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:30px;
+    color:#5c5470;
+}
+
+.instructions h2{
+    margin-bottom:10px;
+    color:#6b5b95;
+}
+
+.instructions ul{
+    padding-left:20px;
+}
+
+.instructions li{
+    margin-bottom:8px;
+}
+
+.question{
+    background:#f8f4ff;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:20px;
+    border:2px solid #ece3ff;
+}
+
+.question h3{
+    margin-bottom:15px;
+    color:#5c5470;
+}
+
+.tense{
+    display:inline-block;
+    margin-bottom:12px;
+    padding:6px 12px;
+    border-radius:10px;
+    background:#cdb4db;
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.options button{
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#ffeef5;
+    color:#5c5470;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.options button:hover{
+    background:#f7d6e6;
+    transform:scale(1.02);
+}
+
+.options button.selected{
+    background:#a2d2ff;
+    color:white;
+}
+
+.finish-btn{
+    display:block;
+    margin:35px auto 0;
+    padding:15px 40px;
+    border:none;
+    border-radius:15px;
+    background:#cdb4db;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.finish-btn:hover{
+    background:#b89bc8;
+    transform:scale(1.05);
+}
+
+.result{
+    display:none;
+    text-align:center;
+}
+
+.result h2{
+    color:#6b5b95;
+    margin-bottom:20px;
+    font-size:40px;
+}
+
+.score{
+    font-size:28px;
+    color:#5c5470;
+    margin-bottom:20px;
+}
+
+.buttons-result{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.buttons-result button{
+    padding:14px 28px;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+    color:white;
+}
+
+.retry-btn{
+    background:#cdb4db;
+}
+
+.answers-btn{
+    background:#a2d2ff;
+}
+
+.review{
+    display:none;
+    margin-top:30px;
+    text-align:left;
+}
+
+.review-item{
+    background:#f8f4ff;
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="quiz">
+
+<h1>English Verbs Challenge</h1>
+
+<p class="subtitle">
+Choose the correct option for each sentence.
+</p>
+
+<div class="author">
+<label for="playerName"><b>Enter your name:</b></label>
+<br><br>
+<input type="text" id="playerName" placeholder="Write your name here"
+style="padding:12px; border:none; border-radius:12px; width:250px; text-align:center; font-size:16px; background:#ffeef5; color:#5c5470;">
+</div>
+
+<div class="instructions">
+
+<h2>Instructions</h2>
+
+<ul>
+<li>Read each sentence carefully.</li>
+<li>Select ONLY one correct option.</li>
+<li>The game practices verbs in present, past and past participle.</li>
+<li>Press FINALIZE to see your score.</li>
+<li>You can review your mistakes at the end.</li>
+</ul>
+
+</div>
+
+<div id="questions"></div>
+
+<button class="finish-btn" onclick="finishQuiz()">
+FINALIZE
+</button>
+
+</div>
+
+<div class="result" id="result">
+
+<h2>Final Score</h2>
+
+<div class="score" id="scoreText"></div>
+
+<div class="buttons-result">
+
+<button class="retry-btn" onclick="restartQuiz()">
+Try Again
+</button>
+
+<button class="answers-btn" onclick="showAnswers()">
+See Correct Answers
+</button>
+
+</div>
+
+<div class="review" id="review"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"1. He _____ (cook) the dinner when she _____ (arrive).",
+options:[
+"cooked / had arrived",
+"had cooked / arrived",
+"had cooked / had arrived"
+],
+answer:"had cooked / arrived"
+},
+
+{
+question:"2. They _____ (finish) the project before the teacher _____ (enter).",
+options:[
+"finished / had entered",
+"had finished / entered",
+"had finished / had entered"
+],
+answer:"had finished / entered"
+},
+
+{
+question:"3. She _____ (leave) the house when it _____ (start) raining.",
+options:[
+"left / had started",
+"had left / started",
+"had left / had started"
+],
+answer:"had left / started"
+},
+
+{
+question:"4. We _____ (eat) before the movie _____ (begin).",
+options:[
+"ate / had begun",
+"had eaten / began",
+"had eaten / had begun"
+],
+answer:"had eaten / began"
+},
+
+{
+question:"5. I _____ (study) English before I _____ (move) to Canada.",
+options:[
+"studied / had moved",
+"had studied / moved",
+"had studied / had moved"
+],
+answer:"had studied / moved"
+},
+
+{
+question:"6. She _____ (not finish) her homework when her mom _____ (arrive).",
+options:[
+"didn't finish / had arrived",
+"hadn't finished / arrived",
+"hadn't finished / had arrived"
+],
+answer:"hadn't finished / arrived"
+},
+
+{
+question:"7. They _____ (not clean) the room before the guests _____ (come).",
+options:[
+"didn't clean / had come",
+"hadn't cleaned / came",
+"hadn't cleaned / had come"
+],
+answer:"hadn't cleaned / came"
+},
+
+{
+question:"8. He _____ (not charge) his phone, so it _____ (be) dead.",
+options:[
+"didn't charge / had been",
+"hadn't charged / was",
+"hadn't charged / had been"
+],
+answer:"hadn't charged / was"
+},
+
+{
+question:"9. We _____ (not buy) the tickets when the concert _____ (start).",
+options:[
+"didn't buy / had started",
+"hadn't bought / started",
+"hadn't bought / had started"
+],
+answer:"hadn't bought / started"
+},
+
+{
+question:"10. She _____ (not eat) breakfast before she _____ (go) to school.",
+options:[
+"didn't eat / had gone",
+"hadn't eaten / went",
+"hadn't eaten / had gone"
+],
+answer:"hadn't eaten / went"
+},
+
+{
+question:"11. Had he _____ (finish) the test before the bell _____ (ring)?",
+options:[
+"finished / rang",
+"had finished / rang",
+"finished / had rung"
+],
+answer:"finished / rang"
+},
+
+{
+question:"12. Had they _____ (leave) before you _____ (arrive)?",
+options:[
+"left / arrived",
+"had left / arrived",
+"left / had arrived"
+],
+answer:"left / arrived"
+},
+
+{
+question:"13. Had she _____ (study) English before she _____ (travel) abroad?",
+options:[
+"studied / traveled",
+"had studied / traveled",
+"studied / had traveled"
+],
+answer:"studied / traveled"
+},
+
+{
+question:"14. Had we _____ (eat) dinner before the movie _____ (start)?",
+options:[
+"eaten / started",
+"had eaten / started",
+"eaten / had started"
+],
+answer:"eaten / started"
+},
+
+{
+question:"15. Had you _____ (see) that movie before your friend _____ (recommend) it?",
+options:[
+"seen / recommended",
+"had seen / recommended",
+"seen / had recommended"
+],
+answer:"seen / recommended"
+},
+
+{
+question:"16. She _____ (practice) piano before she _____ (perform) on stage.",
+options:[
+"practiced / had performed",
+"had practiced / performed",
+"had practiced / had performed"
+],
+answer:"had practiced / performed"
+},
+
+{
+question:"17. They _____ (pack) their bags before the taxi _____ (arrive).",
+options:[
+"packed / had arrived",
+"had packed / arrived",
+"had packed / had arrived"
+],
+answer:"had packed / arrived"
+},
+
+{
+question:"18. I _____ (lose) my keys before I _____ (find) them in my backpack.",
+options:[
+"lost / had found",
+"had lost / found",
+"had lost / had found"
+],
+answer:"had lost / found"
+},
+
+{
+question:"19. He _____ (wake up) late because he _____ (not set) an alarm.",
+options:[
+"woke up / hadn't set",
+"had woken up / didn't set",
+"had woken up / hadn't set"
+],
+answer:"woke up / hadn't set"
+},
+
+{
+question:"20. We _____ (arrive) at the station after the train _____ (leave).",
+options:[
+"arrived / had left",
+"had arrived / left",
+"had arrived / had left"
+],
+answer:"arrived / had left"
+}
+
+];
+
+const questionsContainer = document.getElementById("questions");
+
+let selectedAnswers = new Array(questions.length).fill(null);
+
+questions.forEach((q,index)=>{
+
+const questionDiv = document.createElement("div");
+questionDiv.classList.add("question");
+
+questionDiv.innerHTML = `
+
+
+
+<h3>${q.question}</h3>
+
+<div class="options">
+
+${q.options.map(option => `
+
+<button onclick="selectAnswer(${index}, this, this.innerText)">
+${option}
+</button>
+
+`).join('')}
+
+</div>
+
+`;
+
+questionsContainer.appendChild(questionDiv);
+
+});
+
+function selectAnswer(questionIndex, button, answer){
+
+const buttons = button.parentElement.querySelectorAll("button");
+
+buttons.forEach(btn => btn.classList.remove("selected"));
+
+button.classList.add("selected");
+
+selectedAnswers[questionIndex] = answer;
+
+}
+
+function finishQuiz(){
+
+let score = 0;
+
+questions.forEach((q,index)=>{
+
+if(selectedAnswers[index] === q.answer){
+score++;
+}
+
+});
+
+document.getElementById("quiz").style.display = "none";
+document.getElementById("result").style.display = "block";
+
+const playerName = document.getElementById("playerName").value || "Player";
+
+document.getElementById("scoreText").innerHTML =
+`<b>${playerName}</b>, your qualification is: <b>${score}/20</b> 🎉`;
+
+}
+
+function restartQuiz(){
+location.reload();
+}
+
+function getGuide(questionNumber, isCorrect){
+
+if(isCorrect){
+return "Correct answer. You used the correct past perfect structure. / Respuesta correcta. Utilizaste correctamente la estructura del pasado perfecto.";
+}
+
+const guides = {
+
+1:"Your answer is incorrect because the action that happened first must use HAD + past participle. / Tu respuesta es incorrecta porque la acción que ocurrió primero debe usar HAD + participio pasado.",
+
+2:"Your answer is incorrect because the first completed action requires past perfect tense. / Tu respuesta es incorrecta porque la primera acción completada requiere pasado perfecto.",
+
+3:"Your answer is incorrect because the earlier action must be written in past perfect. / Tu respuesta es incorrecta porque la acción anterior debe escribirse en pasado perfecto.",
+
+4:"Your answer is incorrect because 'had eaten' shows the action finished before the movie began. / Tu respuesta es incorrecta porque 'had eaten' muestra que la acción terminó antes de que iniciara la película.",
+
+5:"Your answer is incorrect because the sentence needs HAD + studied to express the first past action. / Tu respuesta es incorrecta porque la oración necesita HAD + studied para expresar la primera acción pasada.",
+
+6:"Your answer is incorrect because negative past perfect uses HADN'T + past participle. / Tu respuesta es incorrecta porque el pasado perfecto negativo usa HADN'T + participio pasado.",
+
+7:"Your answer is incorrect because 'hadn't cleaned' is the correct negative past perfect structure. / Tu respuesta es incorrecta porque 'hadn't cleaned' es la estructura correcta del pasado perfecto negativo.",
+
+8:"Your answer is incorrect because the phone was dead due to a previous unfinished action. / Tu respuesta es incorrecta porque el teléfono estaba muerto debido a una acción previa no realizada.",
+
+9:"Your answer is incorrect because the tickets were not bought before the concert started. / Tu respuesta es incorrecta porque los boletos no fueron comprados antes de que comenzara el concierto.",
+
+10:"Your answer is incorrect because the action before going to school must use past perfect negative. / Tu respuesta es incorrecta porque la acción antes de ir a la escuela debe usar pasado perfecto negativo.",
+
+11:"Your answer is incorrect because questions in past perfect use HAD + past participle. / Tu respuesta es incorrecta porque las preguntas en pasado perfecto usan HAD + participio pasado.",
+
+12:"Your answer is incorrect because 'Had they left' is the correct interrogative past perfect structure. / Tu respuesta es incorrecta porque 'Had they left' es la estructura interrogativa correcta del pasado perfecto.",
+
+13:"Your answer is incorrect because the past participle of PLAY is PLAYED. / Tu respuesta es incorrecta porque el participio pasado de PLAY es PLAYED.",
+
+14:"Your answer is incorrect because the past participle of EAT is EATEN. / Tu respuesta es incorrecta porque el participio pasado de EAT es EATEN.",
+
+15:"Your answer is incorrect because the past participle of GO is GONE. / Tu respuesta es incorrecta porque el participio pasado de GO es GONE.",
+
+16:"Your answer is incorrect because the past participle of SEE is SEEN. / Tu respuesta es incorrecta porque el participio pasado de SEE es SEEN.",
+
+17:"Your answer is incorrect because the past participle of WRITE is WRITTEN. / Tu respuesta es incorrecta porque el participio pasado de WRITE es WRITTEN.",
+
+18:"Your answer is incorrect because the past participle of BREAK is BROKEN. / Tu respuesta es incorrecta porque el participio pasado de BREAK es BROKEN.",
+
+19:"Your answer is incorrect because the past participle of SPEAK is SPOKEN. / Tu respuesta es incorrecta porque el participio pasado de SPEAK es SPOKEN.",
+
+20:"Your answer is incorrect because the past participle of DRIVE is DRIVEN. / Tu respuesta es incorrecta porque el participio pasado de DRIVE es DRIVEN."
+
+};
+
+return guides[questionNumber];
+
+}
+
+function showAnswers(){
+
+const review = document.getElementById("review");
+
+review.style.display = "block";
+
+review.innerHTML = "";
+
+questions.forEach((q,index)=>{
+
+const userAnswer = selectedAnswers[index];
+
+const isCorrect = userAnswer === q.answer;
+
+review.innerHTML += `
+
+<div class="review-item">
+
+<p><b>${q.question}</b></p>
+
+<p>
+Your answer:
+<span class="${isCorrect ? 'correct' : 'wrong'}">
+${userAnswer ? userAnswer : "No answer"}
+</span>
+</p>
+
+<p>
+Verb tense:
+<span class="correct">
+${q.tense}
+</span>
+</p>
+
+<p>
+Correct answer:
+<span class="correct">
+${q.answer}
+</span>
+</p>
+
+<p>
+Guide:
+<span style="color:#5c5470; font-weight:bold;">
+${getGuide(index + 1, isCorrect)}
+</span>
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
